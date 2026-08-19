@@ -1,0 +1,45 @@
+# Explicitly-installed foreign (AUR) packages, from `pacman -Qqem`.
+# install.sh installs these with `yay -S` (yay itself is bootstrapped from
+# the AUR manually first — see install.sh — since it can't install itself).
+
+# --- Hyprland / Wayland desktop ---
+aylurs-gtk-shell
+eww-git
+libastal-meta
+light
+
+# --- Theming ---
+hellwal
+rose-pine-cursor
+rose-pine-hyprcursor
+ttf-ms-fonts
+plymouth-theme-colorful-loop-git
+plymouth-theme-connect-git
+
+# --- Terminal / shell ---
+oh-my-zsh-git
+zsh-syntax-highlighting-git
+yay
+yay-debug
+neofetch
+
+# --- Apps ---
+brave-bin
+vscodium
+ookla-speedtest-bin
+
+# --- Dev tools ---
+quarto-cli-bin
+python313
+
+# --- Misc utilities ---
+gnu-netcat
+libutp
+mimeo
+
+# possibly one-off — review before keeping:
+eclipse-java
+minecraft-launcher
+mongodb-tools
+mongosh-bin
+staruml

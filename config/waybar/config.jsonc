@@ -1,0 +1,149 @@
+/*"custom/menu" */
+{
+  "player": "top",
+    "reload_style_on_change": true,
+    "modules-left": [
+      "custom/weather",
+      "group/system-stats",
+      "custom/media",
+      "mpris"
+    ],
+    "modules-center": [
+      "hyprland/workspaces",
+      "clock"
+    ],
+    "modules-right": [
+      "group/knobs"
+    ],
+
+    "pulseaudio": {
+      "tooltip": false,
+      "scroll-step": 1,
+      "format": "{icon} {volume}%",
+      "format-muted": "{icon} MUTE({volume}%)",
+      "on-click":"pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "format-icons": {
+        "default": ["", "", ""]
+      }
+    },
+
+    "hyprland/workspaces": {
+      "format": "{icon}",
+      "format-icons": {
+        "active": "\uf111",
+        "default": "\uf10c",
+        "empty": "\ueabc"
+      },
+      "persistent-workspaces": {
+        "*": [ 1,2,3,4,5 ]
+      }
+    },
+    "mpris": {
+      "format": "{dynamic}",
+      "format-paused": "{dynamic} {status_icon}",
+      "format-disabled": "",
+      "max-length": 30,
+      "interval": 1,
+      "dynamic-order": ["position", "length", "title"],
+      "dynamic-importance-order": ["position", "length", "title"],
+      "tooltip-format": "{player} ({status}):\n{artist} - {title}"
+    },
+
+    "river/tags": {
+      "num-tags": 6
+    },
+
+    "network": {
+      "tooltip": false,
+      "format-wifi": "  {essid}",
+      "format-ethernet": ""
+    },
+    "backlight": {
+     "states": {
+      "high": 75,
+      "mid": 50,
+      "low": 25,
+      "night": 0
+     },
+     "tooltip": false,
+     "format": "{icon} {percent}%",
+     "interval":1,
+     "format-icons": ["󰃜", "󰃞", "󰃟", "󰃠"],
+     "on-scroll-up": "light -A 1",
+     "on-scroll-down": "light -U 1"
+    },
+    "battery": {
+     "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 20
+     },
+     "format": "{icon}  {capacity}%",
+     "format-charging": " {capacity}%",
+     "format-plugged": " {capacity}%",
+     "format-alt": "{time} {icon}",
+     "format-icons": ["", "", "", "", ""]
+    },
+    "tray":{
+     "icon-size":18,
+     "spacing": 10
+    },
+    "clock": {
+     "format": "{:%I:%M %p}",
+     "tooltip": true,
+     "tooltip-format": " {:%A, %h %Od}",
+    },
+    "cpu": {
+     "interval": 15,
+     "format": " {}%",
+     "max-length": 10
+    },
+    "memory": {
+     "interval": 30,
+     "format": " {}%",
+     "max-length": 10
+    },
+    "custom/media": {
+     "interval": 30,
+     "format": "{icon} {}",
+     "return-type": "json",
+     "max-length": 20,
+     "format-icons": {
+      "spotify": " ",
+      "default": " "
+     },
+     "escape": true,
+     "exec": "$HOME/.config/system_scripts/mediaplayer.py 2> /dev/null",
+     "on-click": "playerctl play-pause"
+    },
+    "custom/launcher":{
+     "format": " ",
+     "on-click": "bash ~/.config/rofi/scripts/launcher_t6",
+     "on-click-right": "killall rofi"
+        /**/
+    },
+    "custom/menu":{
+     "format": "  Menu",
+     "tooltip": false,
+     "on-click": "ags request -i wufufu-powermenu toggle",
+    },
+    "custom/updates":{
+     "format": "{} Update(s)",
+     "exec": "checkupdates | wc -l",
+     "exec-if": "[[ $(checkupdates | wc -l) != 0 ]]",
+     "interval": 15,
+     "on-click": "alacritty -e paru -Syu && notify-send 'The system has been updated' "
+    },
+    "custom/wallpaper":{
+     "format":" ",
+     "on-click": "bash ~/.config/system_scripts/pkill_bc"
+    },
+    "group/system-stats": {
+     "orientation": "horizontal",
+     "modules": ["cpu", "memory", "network"]
+    },
+    "group/knobs": {
+     "orientation": "horizontal",
+     "modules": ["backlight", "pulseaudio", "battery"]
+    }
+}

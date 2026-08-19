@@ -1,0 +1,110 @@
+#!/bin/bash
+# Bootstraps this machine from the dotfiles repo: packages, then symlinks
+# every tracked config into place. Safe to re-run — existing real files
+# are backed up once (to *.bak) rather than clobbered, and re-running
+# just re-verifies symlinks/packages are already correct.
+#
+# Meant to be run as root on a bare Arch install (e.g. straight off the
+# ISO, before any real user exists yet): it asks for a username, creates
+# it if needed (and asks for a password while doing so), grants it sudo,
+# then re-execs itself as that user for everything else — yay/makepkg
+# refuse to run as root anyway, and every config here belongs to a user,
+# not root.
+set -euo pipefail
+
+if [ "$(id -u)" -eq 0 ]; then
+  read -rp "Username to set up: " TARGET_USER
+
+  if ! id "$TARGET_USER" &>/dev/null; then
+    echo "user '$TARGET_USER' doesn't exist — creating it (you'll be asked to set a password)"
+    useradd -m -G wheel -s /bin/bash "$TARGET_USER"
+    passwd "$TARGET_USER"
+  fi
+
+  if ! grep -qr '^%wheel ALL=(ALL:ALL) ALL' /etc/sudoers /etc/sudoers.d/ 2>/dev/null; then
+    echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
+    chmod 440 /etc/sudoers.d/10-wheel
+  fi
+
+  TARGET_HOME=$(eval echo "~$TARGET_USER")
+  DEST="$TARGET_HOME/dotfiles"
+  SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [ "$SELF" != "$DEST" ]; then
+    echo "copying dotfiles to $DEST"
+    cp -a "$SELF" "$DEST"
+    chown -R "$TARGET_USER:$TARGET_USER" "$DEST"
+  fi
+
+  echo "==> handing off to $TARGET_USER"
+  exec su - "$TARGET_USER" -c "$DEST/install.sh"
+fi
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$DOTFILES"
+
+link() {
+  local src="$1" dest="$2"
+  mkdir -p "$(dirname "$dest")"
+  if [ -L "$dest" ] && [ "$(readlink -f "$dest")" = "$(readlink -f "$src")" ]; then
+    return # already correct
+  fi
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    echo "backing up existing $dest -> $dest.bak"
+    mv -f "$dest" "$dest.bak"
+  fi
+  ln -s "$src" "$dest"
+  echo "linked $dest -> $src"
+}
+
+echo "==> packages"
+if ! command -v yay >/dev/null; then
+  echo "yay not found — bootstrapping it from the AUR first (needs base-devel + git)"
+  sudo pacman -S --needed --noconfirm base-devel git
+  tmp=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay.git "$tmp/yay"
+  (cd "$tmp/yay" && makepkg -si --noconfirm)
+  rm -rf "$tmp"
+fi
+
+mapfile -t pacman_pkgs < <(grep -v '^#' packages-pacman.txt | grep -v '^$')
+sudo pacman -S --needed --noconfirm "${pacman_pkgs[@]}"
+
+mapfile -t aur_pkgs < <(grep -v '^#' packages-aur.txt | grep -v '^$')
+yay -S --needed --noconfirm "${aur_pkgs[@]}"
+
+echo "==> config symlinks"
+link "$DOTFILES/config/hypr" "$HOME/.config/hypr"
+link "$DOTFILES/config/waybar" "$HOME/.config/waybar"
+link "$DOTFILES/config/wal/templates" "$HOME/.config/wal/templates"
+link "$DOTFILES/config/rofi" "$HOME/.config/rofi"
+link "$DOTFILES/config/mako" "$HOME/.config/mako"
+link "$DOTFILES/config/alacritty" "$HOME/.config/alacritty"
+link "$DOTFILES/config/mimeapps.list" "$HOME/.config/mimeapps.list"
+link "$DOTFILES/systemd/waybar.service" "$HOME/.config/systemd/user/waybar.service"
+link "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
+
+# current_wallpaper is next-wallpaper's runtime state, not a dotfile — an
+# empty one just tells the script "nothing picked yet, start from the top".
+touch -a "$HOME/.config/hypr/scripts/current_wallpaper"
+
+echo "==> wallpapers"
+link "$DOTFILES/backgrounds" "$HOME/Pictures/backgrounds"
+
+echo "==> next-wallpaper on PATH"
+sudo ln -sf "$DOTFILES/config/hypr/scripts/next_wallpaper.sh" /usr/bin/next-wallpaper
+
+echo "==> wufufu-powermenu"
+if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then
+  mkdir -p "$HOME/Git"
+  link "$DOTFILES/projects/wufufu-powermenu" "$HOME/Git/wufufu-powermenu"
+fi
+
+# zsh wasn't necessarily installed yet when the user account was created
+# above (root-bootstrap path creates it with /bin/bash, since zsh isn't
+# guaranteed to exist that early) — now that packages are in, make it
+# the actual login shell to match .zshrc being symlinked in.
+if command -v zsh >/dev/null && [ "$SHELL" != "$(command -v zsh)" ]; then
+  sudo chsh -s "$(command -v zsh)" "$USER"
+fi
+
+echo "==> done. Log out/in (or reboot) for the systemd unit and shell to pick everything up."
