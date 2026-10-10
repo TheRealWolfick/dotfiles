@@ -49,6 +49,8 @@ If you cloned without `--recurse-submodules`, run
 | `zsh/zshrc` | `~/.zshrc` | |
 | `backgrounds/` | `~/Pictures/backgrounds/` | Wallpapers `next-wallpaper` cycles through |
 | `projects/wufufu-powermenu` | `~/Git/wufufu-powermenu/` (if that doesn't already exist) | Submodule — its own repo, own history |
+| `sddm/sddm.conf.d/` | `/etc/sddm.conf.d/` | **Copied, not symlinked** (sddm can't read into `~`) — re-run `install.sh` after editing. Sets Wayland mode + the pixie theme |
+| `sddm/themes/pixie/` | `/usr/share/sddm/themes/pixie/` | Copied. [pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm) (MIT) with a custom `background.jpg` and `avatar.jpg` |
 | `packages-pacman.txt` / `packages-aur.txt` | — | Explicit package lists installed by `install.sh` |
 
 ## Deliberately left out

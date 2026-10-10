@@ -99,6 +99,17 @@ if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then
   link "$DOTFILES/projects/wufufu-powermenu" "$HOME/Git/wufufu-powermenu"
 fi
 
+echo "==> sddm"
+# Copied rather than symlinked: sddm runs as its own user and can't read
+# into a 700 home dir. Re-run install.sh after editing anything in sddm/.
+# DisplayServer=wayland matters — sddm defaults to X11, which isn't
+# installed; weston (in packages-pacman.txt) is its Wayland compositor.
+sudo install -Dm644 -t /etc/sddm.conf.d "$DOTFILES"/sddm/sddm.conf.d/*.conf
+sudo rm -rf /usr/share/sddm/themes/pixie
+sudo mkdir -p /usr/share/sddm/themes
+sudo cp -r "$DOTFILES/sddm/themes/pixie" /usr/share/sddm/themes/pixie
+sudo systemctl enable sddm
+
 # zsh wasn't necessarily installed yet when the user account was created
 # above (root-bootstrap path creates it with /bin/bash, since zsh isn't
 # guaranteed to exist that early) — now that packages are in, make it
