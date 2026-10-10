@@ -295,15 +295,58 @@ hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("systemctl hibernate"), { locked = tr
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
+-- Obsidian Settings and Community plugins both get stay_focused from the rule
+-- below, so while both are open they fight over focus. When Community plugins
+-- opens, drop Settings' lock and focus plugins; when plugins closes, give the
+-- lock back to Settings.
+local OBS = "md.obsidian.Obsidian"
+local obsidian_plugins = nil
+
+local function obsidian_window(prefix)
+  for _, w in ipairs(hl.get_windows()) do
+    if w.class == OBS and (w.initial_title or ""):match("^" .. prefix) then return w end
+  end
+end
+
+-- set_prop ignores Lua booleans; it wants "1"/"0".
+local function set_stay_focused(w, on)
+  hl.dispatch(hl.dsp.window.set_prop({ prop = "stay_focused", value = on and "1" or "0", window = w }))
+end
+
+-- Focus without warping the cursor to the window's center.
+local function focus_no_warp(w)
+  hl.config({ cursor = { no_warps = true } })
+  hl.dispatch(hl.dsp.focus({ window = w }))
+  hl.config({ cursor = { no_warps = false } })
+end
+
+hl.on("window.open", function(w)
+  if w.class ~= OBS or not (w.initial_title or ""):match("^Community") then return end
+  obsidian_plugins = w.address
+  local settings = obsidian_window("Settings")
+  if settings then set_stay_focused(settings, false) end
+  focus_no_warp(w)
+end)
+
+hl.on("window.close", function(w)
+  local ok, addr = pcall(function() return w.address end)
+  if not ok or addr ~= obsidian_plugins then return end
+  obsidian_plugins = nil
+  local settings = obsidian_window("Settings")
+  if settings then
+    set_stay_focused(settings, true)
+    focus_no_warp(settings)
+  end
+end)
+
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 hl.window_rule({ name = "float-mpv",        match = { class = "mpv" },                       float = true })
 hl.window_rule({ name = "float-files",        match = { class = "xdg-desktop-portal-gtk" },  float = true, size = {1200, 800}})
-hl.window_rule({ 
- name = "float-obsidian-settings",  
- match = { class = "md.obsidian.Obsidian", initial_title = "^Settings.*" }, 
- float = true, 
- size = {"(monitor_w*0.5)", "(monitor_h*0.8)"},
- stay_focused = true,
+hl.window_rule({
+  name = "float-obsidian-settings",
+  match = { class = "md.obsidian.Obsidian", initial_title = "^(Settings|Community).*" },
+  float = true, size = {"(monitor_w*0.5)", "(monitor_h*0.8)"},
+  stay_focused = true,
 })
 hl.window_rule({ name = "float-imv",        match = { class = "imv" },                       float = true })
 hl.window_rule({ name = "float-calculator", match = { class = ".*[cC]alculator" },           float = true })
