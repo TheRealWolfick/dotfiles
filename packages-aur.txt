@@ -33,8 +33,6 @@ quarto-cli-bin
 python313
 
 # --- Misc utilities ---
-gnu-netcat
-libutp
 mimeo
 
 # possibly one-off — review before keeping:

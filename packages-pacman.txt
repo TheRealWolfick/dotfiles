@@ -137,6 +137,7 @@ notify-osd
 # --- Network / system ---
 tailscale
 nmap
+openbsd-netcat
 tcpdump
 wireshark-cli
 iperf3
