@@ -18,7 +18,7 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- output = "" is the catch-all fallback rule for any unmatched monitor.
-hl.monitor({ output = "",         mode = "1920x1080@60", position = "0x0",    scale = 1 })
+hl.monitor({ output = "",         mode = "2880x1920@120", position = "0x0",    scale = 1.25 })
 hl.monitor({ output = "HDMI-A-1", mode = "3440x1440@100", position = "1920x0", scale = 1 })
 hl.monitor({ output = "DP-1",     mode = "3440x1440@100", position = "1920x0", scale = 1 })
 
