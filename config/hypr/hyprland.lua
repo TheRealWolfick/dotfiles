@@ -303,7 +303,6 @@ hl.window_rule({
  match = { class = "md.obsidian.Obsidian", initial_title = "^Settings.*" }, 
  float = true, 
  size = {"(monitor_w*0.5)", "(monitor_h*0.8)"},
- decorate = false,
  stay_focused = true,
 })
 hl.window_rule({ name = "float-imv",        match = { class = "imv" },                       float = true })
