@@ -44,6 +44,7 @@ If you cloned without `--recurse-submodules`, run
 | `config/rofi/` | `~/.config/rofi/` | |
 | `config/mako/` | `~/.config/mako/` | |
 | `config/alacritty/` | `~/.config/alacritty/` | |
+| `config/nvim/` | `~/.config/nvim/` | lazy.nvim — plugins aren't tracked, they download on first launch at the versions pinned in `lazy-lock.json`. Language servers come from `packages-pacman.txt` |
 | `config/mimeapps.list` | `~/.config/mimeapps.list` | |
 | `systemd/waybar.service` | `~/.config/systemd/user/waybar.service` | Enabled via a `graphical-session.target.wants/` link |
 | `systemd/hyprland-session.target` | `~/.config/systemd/user/hyprland-session.target` | Started by `hyprland.lua` at login; pulls in `graphical-session.target`, which starts waybar |

@@ -79,6 +79,7 @@ link "$DOTFILES/config/wal/templates" "$HOME/.config/wal/templates"
 link "$DOTFILES/config/rofi" "$HOME/.config/rofi"
 link "$DOTFILES/config/mako" "$HOME/.config/mako"
 link "$DOTFILES/config/alacritty" "$HOME/.config/alacritty"
+link "$DOTFILES/config/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/config/mimeapps.list" "$HOME/.config/mimeapps.list"
 link "$DOTFILES/systemd/waybar.service" "$HOME/.config/systemd/user/waybar.service"
 # hyprland.lua starts hyprland-session.target, which pulls in

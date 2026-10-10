@@ -130,6 +130,12 @@ mariadb
 jdk17-openjdk
 luarocks
 yaml-language-server
+pyright
+typescript-language-server
+lua-language-server
+gopls
+go
+nodejs
 # possibly one-off — review before keeping:
 eclipse-ecj
 notification-daemon
