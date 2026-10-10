@@ -102,6 +102,13 @@ echo "==> next-wallpaper and swww-init on PATH"
 sudo ln -sf "$DOTFILES/config/hypr/scripts/next_wallpaper.sh" /usr/bin/next-wallpaper
 sudo ln -sf "$DOTFILES/config/hypr/scripts/swww-init.sh" /usr/bin/swww-init
 
+echo "==> claude code"
+# Native installer, not the AUR package — installs to ~/.local/bin (on PATH
+# via zshrc) and keeps itself updated. Needed by nvim's claude-code plugin.
+if [ ! -x "$HOME/.local/bin/claude" ]; then
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+
 echo "==> wufufu-powermenu"
 if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then
   mkdir -p "$HOME/Git"
