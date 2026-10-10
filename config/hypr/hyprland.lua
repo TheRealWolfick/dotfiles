@@ -76,15 +76,21 @@ hl.env("QT_STYLE_OVERRIDE", "kvantum")
 ---- LOOK AND FEEL ----
 -----------------------
 
+local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme.lua")
+if not ok then theme = {} end
+
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
   general = {
     gaps_in = 6,
     gaps_out = 5,
-    border_size = 2,
+    border_size = 1,
 
     col = {
-      active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+      active_border = { 
+       colors = { theme.border1 or "rgba(33ccffee)", theme.border2 or "rgba(00ff99ee)" },
+       angle = 45, 
+      },
       inactive_border = "rgba(595959aa)",
     },
 
@@ -290,11 +296,20 @@ hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("systemctl hibernate"), { locked = tr
 --------------------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
-hl.window_rule({ name = "float-mpv",        match = { class = "mpv" },              float = true })
-hl.window_rule({ name = "float-imv",        match = { class = "imv" },              float = true })
-hl.window_rule({ name = "float-calculator", match = { class = ".*[cC]alculator" },  float = true })
-hl.window_rule({ name = "tile-libre-writer",match = { class = "^(LibreOffice Writer)$" }, tile = true })
-hl.window_rule({ name = "keep-rofi-focus",  match = { class = "(Rofi)" },           stay_focused = true })
+hl.window_rule({ name = "float-mpv",        match = { class = "mpv" },                       float = true })
+hl.window_rule({ name = "float-files",        match = { class = "xdg-desktop-portal-gtk" },  float = true, size = {1200, 800}})
+hl.window_rule({ 
+ name = "float-obsidian-settings",  
+ match = { class = "md.obsidian.Obsidian", initial_title = "^Settings.*" }, 
+ float = true, 
+ size = {"(monitor_w*0.5)", "(monitor_h*0.8)"},
+ decorate = false,
+ stay_focused = true,
+})
+hl.window_rule({ name = "float-imv",        match = { class = "imv" },                       float = true })
+hl.window_rule({ name = "float-calculator", match = { class = ".*[cC]alculator" },           float = true })
+hl.window_rule({ name = "tile-libre-writer",match = { class = "^(LibreOffice Writer)$" },    tile = true })
+hl.window_rule({ name = "keep-rofi-focus",  match = { class = "(Rofi)" },                    stay_focused = true })
 
 hl.window_rule({
   name = "oauth-sign-in-dialogs",
