@@ -39,7 +39,6 @@ upower
 xbindkeys
 
 # --- Theming ---
-python-pywal
 matugen
 kvantum
 kvantum-qt5

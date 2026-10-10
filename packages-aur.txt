@@ -10,6 +10,7 @@ light
 
 # --- Theming ---
 hellwal
+python-pywal
 rose-pine-cursor
 rose-pine-hyprcursor
 ttf-ms-fonts
@@ -20,7 +21,6 @@ plymouth-theme-connect-git
 oh-my-zsh-git
 zsh-syntax-highlighting-git
 yay
-yay-debug
 neofetch
 
 # --- Apps ---
@@ -38,7 +38,6 @@ libutp
 mimeo
 
 # possibly one-off — review before keeping:
-eclipse-java
 minecraft-launcher
 mongodb-tools
 mongosh-bin
