@@ -69,8 +69,8 @@
      "format": "{icon} {percent}%",
      "interval":1,
      "format-icons": ["󰃜", "󰃞", "󰃟", "󰃠"],
-     "on-scroll-up": "light -A 1",
-     "on-scroll-down": "light -U 1"
+     "on-scroll-up": "brightnessctl -n set 1%+",
+     "on-scroll-down": "brightnessctl -n set 1%-"
     },
     "battery": {
      "states": {

@@ -160,6 +160,7 @@ dkms
 sshpass
 intel-ucode
 vulkan-intel
+intel-media-driver
 mesa-utils
 lib32-mesa
 xf86-video-intel

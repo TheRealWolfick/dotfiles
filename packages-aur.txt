@@ -6,7 +6,6 @@
 aylurs-gtk-shell
 eww-git
 libastal-meta
-light
 
 # --- Theming ---
 hellwal
