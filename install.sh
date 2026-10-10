@@ -126,6 +126,17 @@ sudo mkdir -p /usr/share/sddm/themes
 sudo cp -r "$DOTFILES/sddm/themes/pixie" /usr/share/sddm/themes/pixie
 sudo systemctl enable sddm
 
+echo "==> nvim config for root"
+# Same config under `sudo nvim` (sudo sets HOME=/root). Root's plugins
+# are its own copy — lazy.nvim downloads them into /root/.local/share/nvim
+# on root's first launch. Root can read through the 700 home dir.
+if sudo test -e /root/.config/nvim && ! sudo test -L /root/.config/nvim; then
+  echo "backing up existing /root/.config/nvim -> /root/.config/nvim.bak"
+  sudo mv -f /root/.config/nvim /root/.config/nvim.bak
+fi
+sudo mkdir -p /root/.config
+sudo ln -sfn "$DOTFILES/config/nvim" /root/.config/nvim
+
 # zsh wasn't necessarily installed yet when the user account was created
 # above (root-bootstrap path creates it with /bin/bash, since zsh isn't
 # guaranteed to exist that early) — now that packages are in, make it
