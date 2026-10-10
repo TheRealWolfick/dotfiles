@@ -98,6 +98,13 @@ touch -a "$HOME/.config/hypr/scripts/current_wallpaper"
 echo "==> wallpapers"
 link "$DOTFILES/backgrounds" "$HOME/Pictures/backgrounds"
 
+echo "==> fonts"
+# Hand-installed fonts not available as packages in this exact form:
+# waybar's icons need JetBrainsMono Nerd Font, rofi's themes need
+# Iosevka Nerd Font, feather and Grape Nuts.
+link "$DOTFILES/fonts" "$HOME/.local/share/fonts"
+fc-cache -f "$HOME/.local/share/fonts"
+
 echo "==> next-wallpaper and swww-init on PATH"
 sudo ln -sf "$DOTFILES/config/hypr/scripts/next_wallpaper.sh" /usr/bin/next-wallpaper
 sudo ln -sf "$DOTFILES/config/hypr/scripts/swww-init.sh" /usr/bin/swww-init

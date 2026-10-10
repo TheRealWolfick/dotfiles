@@ -50,6 +50,7 @@ If you cloned without `--recurse-submodules`, run
 | `systemd/hyprland-session.target` | `~/.config/systemd/user/hyprland-session.target` | Started by `hyprland.lua` at login; pulls in `graphical-session.target`, which starts waybar |
 | `zsh/zshrc` | `~/.zshrc` | |
 | `backgrounds/` | `~/Pictures/backgrounds/` | Wallpapers `next-wallpaper` cycles through |
+| `fonts/` | `~/.local/share/fonts/` | Hand-installed fonts: JetBrainsMono Nerd Font (waybar icons), Iosevka Nerd Font, feather and Grape Nuts (rofi themes), Childs Hand |
 | `projects/wufufu-powermenu` | `~/Git/wufufu-powermenu/` (if that doesn't already exist) | Submodule — its own repo, own history |
 | `sddm/sddm.conf.d/` | `/etc/sddm.conf.d/` | **Copied, not symlinked** (sddm can't read into `~`) — re-run `install.sh` after editing. Sets Wayland mode + the pixie theme |
 | `sddm/themes/pixie/` | `/usr/share/sddm/themes/pixie/` | Copied. [pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm) (MIT) with a custom `background.jpg` and `avatar.jpg` |
