@@ -8,7 +8,7 @@ onto a fresh Arch install and get back to a working desktop in one script.
 Straight off the Arch ISO, as root, before any real user exists:
 
 ```sh
-git clone --recurse-submodules https://github.com/YOUR_USERNAME/dotfiles.git /root/dotfiles
+git clone --recurse-submodules https://github.com/TheRealWolfick/dotfiles.git /root/dotfiles
 /root/dotfiles/install.sh
 ```
 
@@ -22,7 +22,7 @@ Already have a normal user set up? Just run it as that user directly and
 the root-bootstrap block is skipped entirely:
 
 ```sh
-git clone --recurse-submodules https://github.com/YOUR_USERNAME/dotfiles.git ~/dotfiles
+git clone --recurse-submodules https://github.com/TheRealWolfick/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
@@ -86,13 +86,8 @@ still needs `sudo` is `install.sh` symlinking the script itself to
 
 ## wufufu-powermenu as a submodule
 
-The submodule URL in `.gitmodules` is currently a placeholder
-(`YOUR_USERNAME`) — push that project to its own GitHub repo, then:
-
-```sh
-git submodule set-url projects/wufufu-powermenu https://github.com/YOUR_USERNAME/wufufu-powermenu.git
-git submodule sync
-```
+The submodule tracks https://github.com/TheRealWolfick/powermenu, which is
+its own repo with its own history.
 
 On this machine specifically, `~/Git/wufufu-powermenu` is the real,
 already-existing repo (that's what Hyprland's `exec-once` actually
