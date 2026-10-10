@@ -81,6 +81,13 @@ link "$DOTFILES/config/mako" "$HOME/.config/mako"
 link "$DOTFILES/config/alacritty" "$HOME/.config/alacritty"
 link "$DOTFILES/config/mimeapps.list" "$HOME/.config/mimeapps.list"
 link "$DOTFILES/systemd/waybar.service" "$HOME/.config/systemd/user/waybar.service"
+# hyprland.lua starts hyprland-session.target, which pulls in
+# graphical-session.target, which is what waybar is WantedBy. The .wants
+# link is what `systemctl --user enable waybar` would make — done by hand
+# so this also works from the root-bootstrap path, where there's no user
+# systemd instance to talk to yet.
+link "$DOTFILES/systemd/hyprland-session.target" "$HOME/.config/systemd/user/hyprland-session.target"
+link "$HOME/.config/systemd/user/waybar.service" "$HOME/.config/systemd/user/graphical-session.target.wants/waybar.service"
 link "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
 
 # current_wallpaper is next-wallpaper's runtime state, not a dotfile — an

@@ -45,7 +45,8 @@ If you cloned without `--recurse-submodules`, run
 | `config/mako/` | `~/.config/mako/` | |
 | `config/alacritty/` | `~/.config/alacritty/` | |
 | `config/mimeapps.list` | `~/.config/mimeapps.list` | |
-| `systemd/waybar.service` | `~/.config/systemd/user/waybar.service` | |
+| `systemd/waybar.service` | `~/.config/systemd/user/waybar.service` | Enabled via a `graphical-session.target.wants/` link |
+| `systemd/hyprland-session.target` | `~/.config/systemd/user/hyprland-session.target` | Started by `hyprland.lua` at login; pulls in `graphical-session.target`, which starts waybar |
 | `zsh/zshrc` | `~/.zshrc` | |
 | `backgrounds/` | `~/Pictures/backgrounds/` | Wallpapers `next-wallpaper` cycles through |
 | `projects/wufufu-powermenu` | `~/Git/wufufu-powermenu/` (if that doesn't already exist) | Submodule — its own repo, own history |
