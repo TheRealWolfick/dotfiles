@@ -3,7 +3,7 @@
 WALLPAPER_DIR="$HOME/Pictures/backgrounds"
 CUR_WALLPAPER_FILE="$HOME/.config/hypr/scripts/current_wallpaper"
 CONF_FILE="$HOME/.config/hypr/hyprpaper.conf"
-CUR_WALLPAPER=$(cat "$CUR_WALLPAPER_FILE")
+CUR_WALLPAPER=$(cat "$CUR_WALLPAPER_FILE" 2>/dev/null)
 NEXT_WALLPAPER=""
 WALL2="$HOME/Pictures/backgrounds/uwhd/mb4zhwjdd5na1.png"
 IS_EVEN=0
@@ -30,7 +30,7 @@ done
 NUM_OF_IMAGES=${#Images[@]}
 
 # Set current wallpaper to the first if one hasn't been selected
-if [ $CUR_WALLPAPER = "" ]; then
+if [ -z "$CUR_WALLPAPER" ]; then
 
 	NEXT_WALLPAPER="${Images[0]}"
 	echo $NEXT_WALLPAPER > $CUR_WALLPAPER_FILE
@@ -83,8 +83,8 @@ fi
 # Replace the current hyprpaper text to update initial background when logging in
 echo "preload = ${NEXT_WALLPAPER}" > $CONF_FILE
 echo "wallpaper = eDP-1,${NEXT_WALLPAPER}" >> $CONF_FILE
-echo "preload = /usr/share/backgrounds/uwhd/mb4zhwjdd5na1.png" >> $CONF_FILE
-echo "wallpaper = DP-1,/usr/share/backgrounds/uwhd/mb4zhwjdd5na1.png" >> $CONF_FILE
+echo "preload = ${WALL2}" >> $CONF_FILE
+echo "wallpaper = DP-1,${WALL2}" >> $CONF_FILE
 
 # Update the color scheme
 # -e: skip pywal's env reload (it SIGUSR2s waybar, forcing a full bar

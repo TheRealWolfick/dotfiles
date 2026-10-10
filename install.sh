@@ -90,8 +90,9 @@ touch -a "$HOME/.config/hypr/scripts/current_wallpaper"
 echo "==> wallpapers"
 link "$DOTFILES/backgrounds" "$HOME/Pictures/backgrounds"
 
-echo "==> next-wallpaper on PATH"
+echo "==> next-wallpaper and swww-init on PATH"
 sudo ln -sf "$DOTFILES/config/hypr/scripts/next_wallpaper.sh" /usr/bin/next-wallpaper
+sudo ln -sf "$DOTFILES/config/hypr/scripts/swww-init.sh" /usr/bin/swww-init
 
 echo "==> wufufu-powermenu"
 if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then

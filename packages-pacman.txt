@@ -15,6 +15,7 @@ rofi
 mako
 cliphist
 awww
+bc
 alsa-utils
 gtk-layer-shell
 xdg-desktop-portal-gtk
