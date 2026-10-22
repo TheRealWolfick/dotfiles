@@ -123,7 +123,7 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH=":$PATH"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
 # lua-language-server
 export PATH="$HOME/Git/lua-language-server/bin:$PATH"

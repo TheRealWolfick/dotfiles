@@ -117,6 +117,15 @@ if [ ! -x "$HOME/.local/bin/claude" ]; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
+echo "==> bun"
+# Official installer, not the pacman package — installs to ~/.bun (on PATH
+# via zshrc) and updates itself with `bun upgrade`. ~/.bun/bin goes on PATH
+# for the installer only because it appends a duplicate PATH block to
+# ~/.zshrc (i.e. zsh/zshrc in this repo) unless bun is already found.
+if [ ! -x "$HOME/.bun/bin/bun" ]; then
+  curl -fsSL https://bun.sh/install | BUN_INSTALL="$HOME/.bun" PATH="$HOME/.bun/bin:$PATH" bash
+fi
+
 echo "==> wufufu-powermenu"
 if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then
   mkdir -p "$HOME/Git"
