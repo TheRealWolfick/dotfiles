@@ -14,13 +14,10 @@ return {
       settings = {
         yaml = {
           schemas = {
-            ["file:///mnt/Obsidian/Wolfick/asset-data-api/config/schemas/datamodel.json"] = {
+            ["file:///home/wolfick/Projects/oh-crud/config/schemas/datamodel.json"] = {
               "config/default/*yaml",
               "config/base-models/*.yaml",
               "config/base-models/*.yml",
-            },
-            ["file:///home/wolfick/Git/blockchain-dark-forest-mev/schema/config.schema.json"] = {
-              "config.yaml",
             },
           },
           validate = true,

@@ -8,6 +8,7 @@
 # --- Hyprland / Wayland desktop ---
 hyprland
 hyprlock
+hypridle
 hyprpaper
 hyprshot
 waybar

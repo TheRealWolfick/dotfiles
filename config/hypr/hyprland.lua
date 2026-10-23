@@ -31,6 +31,7 @@ hl.monitor({ output = "DP-1",     mode = "3440x1440@100", position = "1920x0", s
 -- "hyprland.start" fires once at startup, equivalent to the old exec-once.
 hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start hyprland-session.target")
+  hl.exec_cmd("hypridle")
   hl.exec_cmd("swww-init & wal -Ra")
   hl.exec_cmd("ags run /home/wolfick/Git/wufufu-powermenu")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -287,6 +288,9 @@ hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("brightnessctl --device='rgb:kb
 hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd("brightnessctl --device='rgb:kbd_backlight' set +10 -s"),  { locked = true, repeating = true })
 hl.bind("XF86KbdLightOnOff", hl.dsp.exec_cmd([==[if [[ $(brightnessctl --device='rgb:kbd_backlight' get) > 0 ]]; then brightnessctl --device='rgb:kbd_backlight' set 0; else brightnessctl --device='rgb:kbd_backlight' --restore; fi;]==]))
 
+-- Lock screen (pidof guard stops a second instance stacking on top)
+hl.bind("CONTROL + ALT + Delete", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+
 -- Hibernate on lid close
 hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("systemctl hibernate"), { locked = true })
 
@@ -340,7 +344,11 @@ hl.on("window.close", function(w)
 end)
 
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
-hl.window_rule({ name = "float-mpv",        match = { class = "mpv" },                       float = true })
+hl.window_rule({ name = "float-mpv",
+ match = { class = "mpv" },
+ float = true,
+-- size = {"monitor_w*0.6", "monitor_h*0.5"},
+})
 hl.window_rule({ name = "float-files",        match = { class = "xdg-desktop-portal-gtk" },  float = true, size = {1200, 800}})
 hl.window_rule({
   name = "float-obsidian-settings",
