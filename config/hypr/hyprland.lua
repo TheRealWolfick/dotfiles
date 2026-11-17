@@ -157,6 +157,16 @@ hl.config({
   },
 })
 
+-- Don't auto-switch the panel to HDR / wide-gamut when a window goes
+-- fullscreen. The switch forces a full DRM modeset (screen goes black
+-- for a moment), and since the eDP panel runs at 8-bit it also triggers
+-- "Wide color gamut is enabled but the display is not in 10bit mode".
+hl.config({
+  render = {
+    cm_auto_hdr = 0,
+  },
+})
+
 
 ---------------
 ---- INPUT ----
