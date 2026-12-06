@@ -11,6 +11,12 @@ hyprlock
 hypridle
 hyprpaper
 hyprshot
+# screen recording (hypr/scripts/screenrecord.sh, Super+Shift+R + waybar
+# indicator). Needs intel-media-driver (Network / system section) for
+# VAAPI encoding; libva-utils provides `vainfo` to check it.
+gpu-screen-recorder
+libva-utils
+jq
 waybar
 rofi
 mako

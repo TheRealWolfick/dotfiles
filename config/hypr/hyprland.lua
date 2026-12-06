@@ -231,6 +231,7 @@ hl.bind("SUPER + ALT + G", hl.dsp.exec_cmd("gedit"))
 hl.bind("SUPER + ALT + O", hl.dsp.exec_cmd("obsidian"))
 hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("world-builder")) -- World Builder (books)
 hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("vscodium"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenrecord.sh")) -- toggle screen recording
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

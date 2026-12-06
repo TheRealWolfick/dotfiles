@@ -13,8 +13,17 @@
       "clock"
     ],
     "modules-right": [
+      "custom/screenrecording-indicator",
       "group/knobs"
     ],
+
+    "custom/screenrecording-indicator": {
+      "exec": "$HOME/.config/hypr/scripts/screenrecord.sh status",
+      "return-type": "json",
+      "interval": 1,
+      "signal": 8,
+      "on-click": "$HOME/.config/hypr/scripts/screenrecord.sh"
+    },
 
     "pulseaudio": {
       "tooltip": false,
