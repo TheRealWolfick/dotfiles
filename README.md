@@ -40,9 +40,10 @@ If you cloned without `--recurse-submodules`, run
 |---|---|---|
 | `config/hypr/` | `~/.config/hypr/` | Hyprland, hyprlock, hyprpaper, monitors, and the `next-wallpaper` script |
 | `config/waybar/` | `~/.config/waybar/` | |
-| `config/wal/templates/` | `~/.config/wal/templates/` | Custom pywal templates — `pywal.json`'s `accent_color` is what wufufu-powermenu's panel glow reads |
+| `config/wal/templates/` | `~/.config/wal/templates/` | Custom pywal templates — `pywal.json`'s `accent_color` is what wufufu-powermenu's accent reads (it falls back to `colors.json`'s `color4`) |
 | `config/rofi/` | `~/.config/rofi/` | |
-| `config/mako/` | `~/.config/mako/` | |
+| `config/mako/` | `~/.config/mako/` | Includes the `do-not-disturb` mode the powermenu's quick toggle switches |
+| `config/wufufu/` | `~/.config/wufufu/` | wufufu-powermenu's `layout.json`: pages, pane layout, backgrounds and textures. Rewritten by the menu's configure mode. `weather.json` (the weather pane's location) is gitignored |
 | `config/alacritty/` | `~/.config/alacritty/` | |
 | `config/mpv/` | `~/.config/mpv/` | |
 | `config/nvim/` | `~/.config/nvim/` and `/root/.config/nvim/` | lazy.nvim — plugins aren't tracked, they download on first launch at the versions pinned in `lazy-lock.json`. Language servers come from `packages-pacman.txt` |
@@ -95,12 +96,37 @@ still needs `sudo` is `install.sh` symlinking the script itself to
 The submodule tracks https://github.com/TheRealWolfick/powermenu, which is
 its own repo with its own history.
 
+What it needs at runtime, all covered by the package lists and configs
+here:
+
+| Needs | For |
+|---|---|
+| `aylurs-gtk-shell`, `libastal-meta` (AUR) | Running it at all (`ags run`), and the audio, media, Bluetooth, battery and app-list services |
+| `config/hypr/hyprland.lua` | The `wufufu-deck` layer rule (blur limited to the panes), the autostart line and the toggle binds |
+| `fonts/` (Childs Hand) | Its typeface |
+| `cliphist`, `wl-clipboard` | Clipboard pane, and "copy path" in Files |
+| `mako`, `libnotify` | Notifications pane, the do-not-disturb toggle, the timer's alert |
+| `networkmanager` | Wi-Fi pane. New networks are saved as private to the user, because there is no polkit agent in the session to authorise system-wide ones |
+| `bluez`, `bluez-utils` | Bluetooth pane |
+| `brightnessctl` | Brightness slider |
+| `hyprshot` | Screenshot pane |
+| `hypridle` | The keep-awake toggle pauses it |
+| `gvfs` | Trash in the Files page |
+| `alacritty`, `yay` | The Updates pane's "upgrade" button |
+| `curl` | Weather pane, once `~/.config/wufufu/weather.json` names a location |
+| `python-pywal` (AUR) | Accent colour, via `next-wallpaper` |
+
+Its remembered state (last page, open Files tabs) is in
+`~/.local/state/wufufu/` and its scratchpad in `~/.local/share/wufufu/`;
+neither is tracked. Files favourites are GTK's own
+`~/.config/gtk-3.0/bookmarks`, also not tracked.
+
 On this machine specifically, `~/Git/wufufu-powermenu` is the real,
-already-existing repo (that's what Hyprland's `exec-once` actually
+already-existing repo (that's what Hyprland's autostart actually
 launches) — `install.sh` only creates the `~/Git/wufufu-powermenu`
 symlink if nothing's there yet, so it won't touch it here. On a genuinely
 fresh install, that symlink is what makes the submodule checkout show up
-at the path `hyprland.conf` expects.
+at the path `hyprland.lua` expects.
 
 ## Updating
 

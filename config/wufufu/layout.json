@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "opacity": 0.96,
+  "gap": 10,
+  "surface": "glass",
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "view-grid-symbolic",
+      "kind": "widgets",
+      "builtin": true,
+      "tree": {
+        "type": "split",
+        "dir": "row",
+        "ratios": [
+          480,
+          551,
+          369,
+          370,
+          348
+        ],
+        "children": [
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              202,
+              239,
+              307
+            ],
+            "children": [
+              {
+                "type": "pane",
+                "id": "media",
+                "widget": "media"
+              },
+              {
+                "type": "pane",
+                "id": "levels",
+                "widget": "levels"
+              },
+              {
+                "type": "pane",
+                "id": "scripts",
+                "widget": "scripts"
+              }
+            ]
+          },
+          {
+            "type": "pane",
+            "id": "search",
+            "widget": "search"
+          },
+          {
+            "type": "pane",
+            "id": "clipboard",
+            "widget": "clipboard"
+          },
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              420,
+              338
+            ],
+            "children": [
+              {
+                "type": "pane",
+                "id": "notifications",
+                "widget": "notifications"
+              },
+              {
+                "type": "pane",
+                "id": "wifi",
+                "widget": "wifi"
+              }
+            ]
+          },
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              140,
+              468
+            ],
+            "children": [
+              {
+                "type": "split",
+                "dir": "row",
+                "ratios": [
+                  1,
+                  1
+                ],
+                "children": [
+                  {
+                    "type": "pane",
+                    "id": "clock",
+                    "widget": "clock"
+                  },
+                  {
+                    "type": "pane",
+                    "id": "battery",
+                    "widget": "battery"
+                  }
+                ]
+              },
+              {
+                "type": "pane",
+                "id": "calendar",
+                "widget": "calendar"
+              }
+            ]
+          }
+        ]
+      },
+      "surface": "frosted",
+      "texture": "soft-frost"
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "icon": "folder-symbolic",
+      "kind": "files",
+      "builtin": true,
+      "surface": "glass",
+      "texture": "soft-frost"
+    },
+    {
+      "id": "page-mxb7r1xu",
+      "name": "Config",
+      "icon": "applications-system-symbolic",
+      "kind": "widgets",
+      "tree": {
+        "type": "split",
+        "dir": "row",
+        "ratios": [
+          792,
+          837,
+          509
+        ],
+        "children": [
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              268,
+              490
+            ],
+            "children": [
+              {
+                "type": "pane",
+                "id": "sysmon",
+                "widget": "sysmon"
+              },
+              {
+                "type": "pane",
+                "id": "timer",
+                "widget": "timer"
+              }
+            ]
+          },
+          {
+            "type": "pane",
+            "id": "scratchpad",
+            "widget": "scratchpad"
+          },
+          {
+            "type": "pane",
+            "id": "quick",
+            "widget": "quick"
+          }
+        ]
+      },
+      "texture": "soft-frost"
+    }
+  ]
+}

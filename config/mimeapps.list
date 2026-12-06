@@ -1,4 +1,3 @@
-
 [Default Applications]
 text/html=brave-browser.desktop
 x-scheme-handler/http=brave-browser.desktop
@@ -11,3 +10,21 @@ text/ts=nvim.desktop
 text/js=nvim.desktop
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/mailto=userapp-Thunderbird-XXZTY3.desktop
+x-scheme-handler/mid=userapp-Thunderbird-XXZTY3.desktop
+message/rfc822=userapp-Thunderbird-XXZTY3.desktop
+x-scheme-handler/webcal=userapp-Thunderbird-8RS0Y3.desktop
+x-scheme-handler/webcals=userapp-Thunderbird-8RS0Y3.desktop
+text/calendar=userapp-Thunderbird-8RS0Y3.desktop
+application/x-extension-ics=userapp-Thunderbird-8RS0Y3.desktop
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-WUJXY3.desktop
+
+[Added Associations]
+x-scheme-handler/mailto=userapp-Thunderbird-XXZTY3.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-XXZTY3.desktop;
+message/rfc822=userapp-Thunderbird-XXZTY3.desktop;
+x-scheme-handler/webcal=userapp-Thunderbird-8RS0Y3.desktop;
+x-scheme-handler/webcals=userapp-Thunderbird-8RS0Y3.desktop;
+text/calendar=userapp-Thunderbird-8RS0Y3.desktop;
+application/x-extension-ics=userapp-Thunderbird-8RS0Y3.desktop;
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-WUJXY3.desktop;

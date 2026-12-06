@@ -148,6 +148,10 @@ hl.config({
     disable_hyprland_logo = true,
     disable_splash_rendering = true,
   },
+  ecosystem = {
+    no_donation_nag = true,
+    no_update_news = true,
+  },
 })
 
 -- vfr lives under `debug` as of Hyprland 0.55
@@ -225,6 +229,7 @@ hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("~/AppImage/drawio-x86_64-23.0.2.AppI
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("gnome-calculator"))
 hl.bind("SUPER + ALT + G", hl.dsp.exec_cmd("gedit"))
 hl.bind("SUPER + ALT + O", hl.dsp.exec_cmd("obsidian"))
+hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("world-builder")) -- World Builder (books)
 hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("vscodium"))
 
 -- Move focus with mainMod + arrow keys
@@ -369,7 +374,13 @@ hl.window_rule({
 hl.window_rule({ name = "float-imv",        match = { class = "imv" },                       float = true })
 hl.window_rule({ name = "float-calculator", match = { class = ".*[cC]alculator" },           float = true })
 hl.window_rule({ name = "tile-libre-writer",match = { class = "^(LibreOffice Writer)$" },    tile = true })
-hl.window_rule({ name = "keep-rofi-focus",  match = { class = "(Rofi)" },                    stay_focused = true })
+hl.window_rule({ name = "keep-rofi-focus",  match = { class = "(Rofi)" },                    
+  stay_focused = true,
+ })
+
+hl.window_rule({ name = "float-nexon",  match = { title = "^Nexon.*" }, float = true })
+hl.window_rule({ name = "float-maplestory",  match = { title = "MapleStory" }, float = true, content = "game" })
+
 
 hl.window_rule({
   name = "oauth-sign-in-dialogs",
@@ -380,16 +391,15 @@ hl.window_rule({
 })
 
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/ (layer rules)
+-- The redesigned powermenu is a single full-screen layer surface. Blur it,
+-- but only where it is more opaque than ignore_alpha: that covers the panes
+-- (>= 0.5) and skips the 0.42 backdrop dim, so the wallpaper between and
+-- around the panes is darkened without being blurred.
 hl.layer_rule({
-  name = "wufufu-panel-blur",
-  match = { namespace = "^(wufufu-media|wufufu-levels|wufufu-wallpaper|wufufu-search|wufufu-calendar|wufufu-clipboard-item|wufufu-notification-item|wufufu-network)$" },
+  name = "wufufu-deck",
+  match = { namespace = "^(wufufu-deck)$" },
   blur = true,
-})
-
--- Backdrop shadow just fades (darkens) instead of sliding like the panels do.
-hl.layer_rule({
-  name = "wufufu-backdrop-fade",
-  match = { namespace = "^(wufufu-backdrop)$" },
+  ignore_alpha = 0.45,
   animation = "fade",
 })
 

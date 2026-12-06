@@ -78,6 +78,10 @@ link "$DOTFILES/config/waybar" "$HOME/.config/waybar"
 link "$DOTFILES/config/wal/templates" "$HOME/.config/wal/templates"
 link "$DOTFILES/config/rofi" "$HOME/.config/rofi"
 link "$DOTFILES/config/mako" "$HOME/.config/mako"
+# wufufu-powermenu's layout (pages, panes, backgrounds). The menu rewrites
+# layout.json when you press Done in its configure mode, so linking the
+# directory means those edits land here, ready to commit.
+link "$DOTFILES/config/wufufu" "$HOME/.config/wufufu"
 link "$DOTFILES/config/alacritty" "$HOME/.config/alacritty"
 link "$DOTFILES/config/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/config/mpv" "$HOME/.config/mpv"

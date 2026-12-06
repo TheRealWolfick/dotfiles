@@ -1,1 +1,3 @@
 *.bak
+# The weather pane's location: where you are is not something to publish.
+config/wufufu/weather.json

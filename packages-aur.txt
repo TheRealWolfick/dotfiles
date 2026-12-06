@@ -24,17 +24,22 @@ neofetch
 
 # --- Apps ---
 brave-bin
+world-builder
 vscodium
 ookla-speedtest-bin
 
 # --- Dev tools ---
 quarto-cli-bin
 python313
+python312
 
 # --- Misc utilities ---
 mimeo
 
 # possibly one-off — review before keeping:
+# (light: nothing in this repo calls it any more — brightness goes through
+# brightnessctl everywhere — and its writes are refused without the video group)
+light
 minecraft-launcher
 mongodb-tools
 mongosh-bin

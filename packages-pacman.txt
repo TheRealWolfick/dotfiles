@@ -15,6 +15,9 @@ waybar
 rofi
 mako
 cliphist
+wl-clipboard
+libnotify
+gvfs
 awww
 bc
 alsa-utils
@@ -38,6 +41,7 @@ plymouth
 tlp
 powertop
 upower
+gnome-keyring
 xbindkeys
 
 # --- Theming ---
@@ -61,6 +65,7 @@ noto-fonts-extra
 gnu-free-fonts
 ttf-jetbrains-mono
 otf-font-awesome
+cantarell-fonts
 otf-monaspace-nerdfonts
 woff2-font-awesome
 
@@ -78,9 +83,14 @@ screenfetch
 man-db
 man-pages
 git
+openssh
 
 # --- Apps ---
 obsidian
+thunderbird
+protonmail-bridge
+qbittorrent
+secrets
 discord
 deluge
 calibre
@@ -122,6 +132,9 @@ ruby
 rustup
 gcc-fortran
 python-pip
+python-pipx
+python-shapely
+texinfo
 python-pandas
 python-scikit-learn
 python-mysql-connector
@@ -157,10 +170,14 @@ open-iscsi
 reflector
 smartmontools
 efibootmgr
+fscrypt
+fuse2
 dkms
 sshpass
 intel-ucode
 vulkan-intel
+lib32-vulkan-intel
+vulkan-tools
 intel-media-driver
 mesa-utils
 lib32-mesa
