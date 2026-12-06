@@ -2,8 +2,16 @@
   "version": 1,
   "opacity": 0.96,
   "gap": 10,
-  "surface": "glass",
+  "surface": "frosted",
+  "texture": "linen",
   "pages": [
+    {
+      "id": "files",
+      "name": "Files",
+      "icon": "folder-symbolic",
+      "kind": "files",
+      "builtin": true
+    },
     {
       "id": "home",
       "name": "Home",
@@ -16,8 +24,8 @@
         "ratios": [
           480,
           551,
-          369,
-          370,
+          392,
+          347,
           348
         ],
         "children": [
@@ -25,9 +33,9 @@
             "type": "split",
             "dir": "col",
             "ratios": [
-              202,
-              239,
-              307
+              261,
+              189,
+              298
             ],
             "children": [
               {
@@ -42,8 +50,8 @@
               },
               {
                 "type": "pane",
-                "id": "scripts",
-                "widget": "scripts"
+                "id": "mixer",
+                "widget": "mixer"
               }
             ]
           },
@@ -81,10 +89,89 @@
             "type": "split",
             "dir": "col",
             "ratios": [
-              140,
-              468
+              145,
+              152,
+              451
             ],
             "children": [
+              {
+                "type": "pane",
+                "id": "battery",
+                "widget": "battery"
+              },
+              {
+                "type": "pane",
+                "id": "clock",
+                "widget": "clock"
+              },
+              {
+                "type": "pane",
+                "id": "calendar",
+                "widget": "calendar"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-mxb7r1xu",
+      "name": "Config",
+      "icon": "applications-system-symbolic",
+      "kind": "widgets",
+      "tree": {
+        "type": "split",
+        "dir": "row",
+        "ratios": [
+          492,
+          930,
+          716
+        ],
+        "children": [
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              305,
+              230,
+              213
+            ],
+            "children": [
+              {
+                "type": "pane",
+                "id": "sysmon",
+                "widget": "sysmon"
+              },
+              {
+                "type": "pane",
+                "id": "timer",
+                "widget": "timer"
+              },
+              {
+                "type": "pane",
+                "id": "scripts",
+                "widget": "scripts"
+              }
+            ]
+          },
+          {
+            "type": "pane",
+            "id": "scratchpad",
+            "widget": "scratchpad"
+          },
+          {
+            "type": "split",
+            "dir": "col",
+            "ratios": [
+              239,
+              519
+            ],
+            "children": [
+              {
+                "type": "pane",
+                "id": "quick",
+                "widget": "quick"
+              },
               {
                 "type": "split",
                 "dir": "row",
@@ -100,79 +187,15 @@
                   },
                   {
                     "type": "pane",
-                    "id": "battery",
-                    "widget": "battery"
+                    "id": "weather",
+                    "widget": "weather"
                   }
                 ]
-              },
-              {
-                "type": "pane",
-                "id": "calendar",
-                "widget": "calendar"
               }
             ]
           }
         ]
-      },
-      "surface": "frosted",
-      "texture": "soft-frost"
-    },
-    {
-      "id": "files",
-      "name": "Files",
-      "icon": "folder-symbolic",
-      "kind": "files",
-      "builtin": true,
-      "surface": "glass",
-      "texture": "soft-frost"
-    },
-    {
-      "id": "page-mxb7r1xu",
-      "name": "Config",
-      "icon": "applications-system-symbolic",
-      "kind": "widgets",
-      "tree": {
-        "type": "split",
-        "dir": "row",
-        "ratios": [
-          792,
-          837,
-          509
-        ],
-        "children": [
-          {
-            "type": "split",
-            "dir": "col",
-            "ratios": [
-              268,
-              490
-            ],
-            "children": [
-              {
-                "type": "pane",
-                "id": "sysmon",
-                "widget": "sysmon"
-              },
-              {
-                "type": "pane",
-                "id": "timer",
-                "widget": "timer"
-              }
-            ]
-          },
-          {
-            "type": "pane",
-            "id": "scratchpad",
-            "widget": "scratchpad"
-          },
-          {
-            "type": "pane",
-            "id": "quick",
-            "widget": "quick"
-          }
-        ]
-      },
-      "texture": "soft-frost"
+      }
     }
   ]
 }
