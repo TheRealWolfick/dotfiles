@@ -136,25 +136,26 @@ if [ ! -e "$HOME/Git/wufufu-powermenu" ]; then
   link "$DOTFILES/projects/wufufu-powermenu" "$HOME/Git/wufufu-powermenu"
 fi
 
-echo "==> world builder"
+echo "==> novel craft"
 # Cloned, then installed as a local Arch package built by the project's own
 # packaging/arch/build.sh: the app goes to /usr/lib/world-builder and runs on
-# the system's Electron (pacman pulls that in as a dependency). Only built
+# the system's Electron (pacman pulls that in as a dependency). The package
+# is still named world-builder, after the project's old name. Only built
 # when the package isn't installed yet; to update later, pull in the checkout
 # and run `npm run package:arch` there.
-WB_DIR="$HOME/Projects/world-builder"
-if [ ! -d "$WB_DIR/.git" ]; then
+NC_DIR="$HOME/Projects/novel-craft"
+if [ ! -d "$NC_DIR/.git" ]; then
   mkdir -p "$HOME/Projects"
-  git clone https://github.com/TheRealWolfick/novel-craft.git "$WB_DIR"
+  git clone https://github.com/TheRealWolfick/novel-craft.git "$NC_DIR"
 fi
 if ! pacman -Q world-builder &>/dev/null; then
   sudo pacman -S --needed --noconfirm base-devel # makepkg
   # Runtime dependencies only: the package copies them from node_modules.
-  (cd "$WB_DIR" && npm ci --omit=dev --no-audit --no-fund)
+  (cd "$NC_DIR" && npm ci --omit=dev --no-audit --no-fund)
   # --no-install: build.sh's own `pacman -U` would stop to ask.
-  sh "$WB_DIR/packaging/arch/build.sh" --no-install
-  wb_pkg=$(ls -t "$WB_DIR"/packaging/arch/world-builder-*.pkg.tar.* | head -1)
-  sudo pacman -U --needed --noconfirm "$wb_pkg"
+  sh "$NC_DIR/packaging/arch/build.sh" --no-install
+  nc_pkg=$(ls -t "$NC_DIR"/packaging/arch/world-builder-*.pkg.tar.* | head -1)
+  sudo pacman -U --needed --noconfirm "$nc_pkg"
 fi
 
 echo "==> sddm"
