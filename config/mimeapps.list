@@ -18,6 +18,11 @@ x-scheme-handler/webcals=userapp-Thunderbird-8RS0Y3.desktop
 text/calendar=userapp-Thunderbird-8RS0Y3.desktop
 application/x-extension-ics=userapp-Thunderbird-8RS0Y3.desktop
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-WUJXY3.desktop
+image/gif=imv-dir.desktop
+image/webp=imv-dir.desktop
+image/png=imv-dir.desktop
+image/jpeg=imv-dir.desktop
+image/jpg=imv-dir.desktop
 
 [Added Associations]
 x-scheme-handler/mailto=userapp-Thunderbird-XXZTY3.desktop;
