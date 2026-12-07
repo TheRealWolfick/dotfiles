@@ -422,3 +422,12 @@ hl.layer_rule({
   match = { namespace = "^(selection)$" },
   no_anim = true,
 })
+
+-- Video wallpapers (mpvpaper, launched by next_wallpaper.sh) start on top of
+-- an awww still of their first frame. Any open animation (layersIn slides)
+-- makes the video visibly drop in over that frame, so show it instantly.
+hl.layer_rule({
+  name = "mpvpaper-noanim",
+  match = { namespace = "^(mpvpaper)$" },
+  no_anim = true,
+})

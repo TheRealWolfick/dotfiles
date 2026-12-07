@@ -6,10 +6,11 @@
 aylurs-gtk-shell
 eww-git
 libastal-meta
+mpvpaper
 
 # --- Theming ---
 hellwal
-python-pywal
+python-pywal16
 rose-pine-cursor
 rose-pine-hyprcursor
 ttf-ms-fonts

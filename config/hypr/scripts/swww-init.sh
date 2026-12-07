@@ -10,7 +10,16 @@ awww-daemon &
 sleep 0.5
 
 if [ -f "$CUR_WALLPAPER" ]; then
-    awww img "$CUR_WALLPAPER" --transition-step 200
+    case "${CUR_WALLPAPER,,}" in
+        *.mp4|*.webm|*.mkv|*.mov)
+            # awww can't play video; show the cached frame under mpvpaper
+            awww img "$HOME/.cache/wallpaper-video-frame.png" -o eDP-1 --transition-type none
+            mpvpaper -f -p -o "no-audio loop hwdec=auto panscan=1.0" eDP-1 "$CUR_WALLPAPER" >/dev/null 2>&1
+            ;;
+        *)
+            awww img "$CUR_WALLPAPER" --transition-step 200
+            ;;
+    esac
 else
     next-wallpaper
 fi

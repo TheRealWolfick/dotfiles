@@ -69,27 +69,53 @@ fi
 # Load the next wallpaper
 # hyprctl hyprpaper preload "$NEXT_WALLPAPER"
 # hyprctl hyprpaper wallpaper ",$NEXT_WALLPAPER"
+# Videos play through mpvpaper on top of awww (awww can't play video).
+# pywal and hyprpaper need a still image, so grab a frame from the video.
+IS_VIDEO=0
+COLOR_SOURCE="$NEXT_WALLPAPER"
+case "${NEXT_WALLPAPER,,}" in
+    *.mp4|*.webm|*.mkv|*.mov)
+        IS_VIDEO=1
+        COLOR_SOURCE="$HOME/.cache/wallpaper-video-frame.png"
+        # First frame, so it lines up exactly with where playback starts
+        ffmpeg -v error -y -i "$NEXT_WALLPAPER" -frames:v 1 "$COLOR_SOURCE"
+        ;;
+esac
+
 if ! [[ $PASSED_IN = 'skip' ]]; then
     echo "update screen"
-	if [ $IS_EVEN == 1 ]; then
-		awww img $NEXT_WALLPAPER -o eDP-1 --transition-pos 0.65,$TRANSITION_Y
+    pkill -x mpvpaper
+    # For a video, awww runs the usual transition to its first frame
+    if [ $IS_EVEN == 1 ]; then
+		awww img "$COLOR_SOURCE" -o eDP-1 --transition-pos 0.65,$TRANSITION_Y
 		awww img $WALL2 -o DP-1 --transition-pos 0.65,$TRANSITION_Y
 	else
-        awww img $NEXT_WALLPAPER -o eDP-1 --transition-pos 0.35,$TRANSITION_Y
+        awww img "$COLOR_SOURCE" -o eDP-1 --transition-pos 0.35,$TRANSITION_Y
         awww img $WALL2 -o DP-1 --transition-pos 0.35,$TRANSITION_Y
 	fi
+    if [ $IS_VIDEO == 1 ]; then
+        # ...then once it finishes, mpvpaper starts on top of that identical
+        # frame (no Hyprland animation: see the mpvpaper layer rule), so
+        # playback just begins. Skip if the wallpaper changed in the meantime.
+        (
+            sleep "$(echo "${AWWW_TRANSITION_DURATION:-1} + 0.2" | bc)"
+            if [ "$(cat "$CUR_WALLPAPER_FILE")" = "$NEXT_WALLPAPER" ] && ! pgrep -x mpvpaper >/dev/null; then
+                mpvpaper -f -p -o "no-audio loop hwdec=auto panscan=1.0" eDP-1 "$NEXT_WALLPAPER" >/dev/null 2>&1
+            fi
+        ) &
+    fi
 fi
 
 # Replace the current hyprpaper text to update initial background when logging in
-echo "preload = ${NEXT_WALLPAPER}" > $CONF_FILE
-echo "wallpaper = eDP-1,${NEXT_WALLPAPER}" >> $CONF_FILE
+echo "preload = ${COLOR_SOURCE}" > $CONF_FILE
+echo "wallpaper = eDP-1,${COLOR_SOURCE}" >> $CONF_FILE
 echo "preload = ${WALL2}" >> $CONF_FILE
 echo "wallpaper = DP-1,${WALL2}" >> $CONF_FILE
 
 # Update the color scheme
 # -e: skip pywal's env reload (it SIGUSR2s waybar, forcing a full bar
 # rebuild/flicker; waybar here uses a static rose-pine.css, not pywal colors)
-wal -n -e -i $NEXT_WALLPAPER
+wal -n -e -i "$COLOR_SOURCE"
 
 # Update Hyprland border colours from the new pywal palette
 source "$HOME/.cache/wal/colors.sh"
