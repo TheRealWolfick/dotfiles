@@ -23,7 +23,12 @@ mako
 cliphist
 wl-clipboard
 libnotify
+# USB drives: udisks2 mounts them, udiskie (started by hyprland.lua) does it
+# automatically as they're plugged in; gvfs lets GIO apps (the menu's Files
+# page) list and eject them.
 gvfs
+udisks2
+udiskie
 awww
 bc
 alsa-utils

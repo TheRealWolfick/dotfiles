@@ -32,6 +32,7 @@ hl.monitor({ output = "DP-1",     mode = "3440x1440@100", position = "1920x0", s
 hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start hyprland-session.target")
   hl.exec_cmd("hypridle")
+  hl.exec_cmd("udiskie --tray --notify")
   hl.exec_cmd("swww-init & wal -Ra")
   hl.exec_cmd("ags run /home/wolfick/Git/wufufu-powermenu")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
